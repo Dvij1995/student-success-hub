@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Success Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="brand"><span class="logo-mark" aria-hidden="true">&lt;/&gt;</span><p class="eyebrow">PORTFOLIO PROJECT</p></div>
+      <h1>Dvij's Study Hub</h1>
+      <p class="subtitle">Plan your work. Track your reading. Meet your deadlines.</p>
+    </div>
+    <button id="themeButton" class="secondary">Change theme</button>
+  </header>
+
+  <main>
+    <section class="summary-grid" aria-label="Study summary">
+      <article><span>Open tasks</span><strong id="taskCount">0</strong></article>
+      <article><span>Due this week</span><strong id="weekCount">0</strong></article>
+      <article><span>Reading progress</span><strong id="readingProgress">0%</strong></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">DEADLINES</p><h2>My coursework tasks</h2></div>
+        <button id="clearCompleted" class="secondary">Clear completed</button>
+      </div>
+      <div class="filter-group" aria-label="Filter coursework tasks">
+        <button class="filter active" data-filter="all">All tasks</button>
+        <button class="filter" data-filter="high">High priority</button>
+        <button class="filter" data-filter="completed">Completed</button>
+      </div>
+      <form id="taskForm" class="task-form">
+        <label>Task<input id="taskTitle" required maxlength="80" placeholder="e.g. Complete database worksheet"></label>
+        <label>Module<input id="taskModule" maxlength="50" placeholder="e.g. Computing"></label>
+        <label>Due date<input id="taskDate" type="date" required></label>
+        <label>Priority<select id="taskPriority"><option value="High">High</option><option value="Medium" selected>Medium</option><option value="Low">Low</option></select></label>
+        <button type="submit">Add task</button>
+      </form>
+      <p id="emptyTasks" class="empty">No tasks yet — add your first deadline above.</p>
+      <ul id="taskList" class="task-list" aria-live="polite"></ul>
+    </section>
+
+    <section class="two-column">
+      <section class="panel">
+        <p class="eyebrow">READING</p><h2>Reading tracker</h2>
+        <form id="readingForm" class="reading-form">
+          <label>Reading title<input id="readingTitle" required maxlength="100" placeholder="e.g. Week 1: Web accessibility"></label>
+          <label>Progress<input id="readingPercent" required type="number" min="0" max="100" value="0"></label>
+          <button type="submit">Save reading</button>
+        </form>
+        <ul id="readingList" class="reading-list" aria-live="polite"></ul>
+      </section>
+      <aside class="panel advice">
+        <p class="eyebrow">STUDY TIP</p><h2>One small next step</h2>
+        <p id="studyTip">Add a deadline, then choose the first task you can finish in 25 minutes.</p>
+        <button id="newTip" class="secondary">New tip</button>
+        <hr>
+        <h3>How this works</h3>
+        <p>Your tasks and reading progress are saved in this browser. This is the first working version of the app.</p>
+      </aside>
+    </section>
+  </main>
+  <footer>Built by Dvij Patel | Aspiring Software Developer | Level 6 Degree Apprenticeship Applicant, 2027</footer>
+  <script src="script.js"></script>
+</body>
+</html>
